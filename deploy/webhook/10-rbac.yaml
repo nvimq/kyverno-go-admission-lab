@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kyverno-lab-webhook-sa
+  namespace: kyverno-lab
+  labels:
+    app.kubernetes.io/name: kyverno-lab-webhook

@@ -1,0 +1,12 @@
+.git
+.github
+docs
+examples
+policies
+tests
+*.md
+*.pem
+*.key
+*.crt
+certs/
+tls/

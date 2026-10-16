@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kyverno-lab-webhook
+  namespace: kyverno-lab
+  labels:
+    app.kubernetes.io/name: kyverno-lab-webhook
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kyverno-lab-webhook
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kyverno-lab-webhook
+    spec:
+      serviceAccountName: kyverno-lab-webhook-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: webhook
+        image: docker.io/library/kyverno-lab-webhook:v0.1.0
+        imagePullPolicy: IfNotPresent
+        args:
+        - -port=8443
+        - -bind-address=0.0.0.0
+        - -tls-cert-file=/etc/webhook/certs/tls.crt
+        - -tls-key-file=/etc/webhook/certs/tls.key
+        ports:
+        - containerPort: 8443
+          name: https
+          protocol: TCP
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65532
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          limits:
+            cpu: 200m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        livenessProbe:
+          httpGet:
+            scheme: HTTPS
+            port: 8443
+            path: /healthz
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            scheme: HTTPS
+            port: 8443
+            path: /readyz
+          initialDelaySeconds: 2
+          periodSeconds: 5
+        volumeMounts:
+        - name: certs
+          mountPath: /etc/webhook/certs
+          readOnly: true
+      volumes:
+      - name: certs
+        secret:
+          secretName: kyverno-lab-webhook-certs
