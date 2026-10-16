@@ -85,7 +85,7 @@ flowchart TD
 - `require-run-as-non-root.yaml`: Requires `runAsNonRoot: true` at either the pod level or container level (automatically satisfied when the Go mutating webhook runs first!).
 - `disallow-latest-tag.yaml`: Prohibits `:latest` tags or untagged images across all containers.
 - `require-resource-limits.yaml`: Mandates both CPU and memory limits on every container to prevent cluster resource exhaustion.
-- `restrict-image-registries.yaml`: Restricts image downloads to an enterprise allowlist (`docker.io`, `ghcr.io`, `quay.io`, `registry.k8s.io`, `internal-registry.example.com`).
+- `restrict-image-registries.yaml`: Restricts image downloads to an example allowlist (`docker.io`, `ghcr.io`, `quay.io`, `registry.k8s.io`, `internal-registry.example.com`).
 
 #### How to Customize the Registry Allowlist
 Edit `policies/restrict-image-registries.yaml`:
@@ -180,7 +180,7 @@ make clean
 1. **Defense-in-Depth Implementation**: Demonstrates how imperative mutation (Go) and declarative validation (Kyverno) cooperate to achieve zero-trust container security without developer friction.
 2. **Cluster Safety & Zero-Brick Guarantee**: The mutating webhook enforces `failurePolicy: Fail` strictly scoped to labeled application namespaces (`admission.kyverno-lab.io/enabled: "true"`), while explicitly excluding control plane and system namespaces (`kube-system`, `kube-public`, `kyverno`, `kyverno-lab`).
 3. **Reproducible Security Testing**: Proves that policies can be tested offline in CI pipelines via `kyverno test` before deployment, catching regressions without requiring a live cluster.
-4. **Supply Chain Hardening**: Automatically drops all capabilities, blocks privileged escalation, enforces read-only root filesystems, rejects mutable image tags, and restricts registries to verified enterprise domains.
+4. **Supply Chain Hardening**: Automatically drops all capabilities, blocks privileged escalation, enforces read-only root filesystems, rejects mutable image tags, and restricts registries to an allowlist of registries.
 
 ---
 
