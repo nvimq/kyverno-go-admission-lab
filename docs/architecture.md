@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository demonstrates an enterprise-grade, defense-in-depth Kubernetes admission control architecture combining two complementary paradigms:
+This repository demonstrates a defense-in-depth Kubernetes admission control architecture combining two complementary paradigms:
 
 1. **Imperative Mutating Admission Webhook (Go)**: A lightweight, custom admission controller that enforces baseline invariants, auto-remediates omissions by injecting hardened `securityContext` defaults via RFC 6902 JSONPatch, and rejects blatantly dangerous configurations before validation.
 2. **Declarative Policy Engine (Kyverno)**: Cluster-wide validation policies written in standard Kubernetes Custom Resources (`ClusterPolicy`) that enforce organizational guardrails (registry allowlisting, disallowing mutable `:latest` tags, and enforcing CPU/memory quotas).
