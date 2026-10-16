@@ -125,7 +125,8 @@ make clean
 
 ```
 ├── .editorconfig                  # Editor indentation and whitespace conventions
-├── .github/workflows/ci.yml       # GitHub Actions CI workflow (lint, test, demo)
+├── .github/actions/setup-tools/   # Composite action that installs Go, Kyverno CLI and linters for CI
+├── .github/workflows/ci.yml       # CI: lint and test on push and pull request; kind demo only on manual dispatch
 ├── .gitignore                     # Git ignore rules for build, cluster, and TLS artifacts
 ├── .gitleaks.toml                 # Allowlists gitignored runtime artifacts (certs/, .kubeconfig) created by make demo
 ├── .tool-versions                 # Pinned CLI tool versions for local environment
