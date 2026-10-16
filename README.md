@@ -2,7 +2,7 @@
 
 > **Notice**: Reference implementation, not client code. Built entirely on public Kubernetes admission review APIs, standard security benchmarks, and open-source tooling.
 
-An enterprise reference implementation demonstrating **defense-in-depth admission control** on Kubernetes. This repository pairs a custom, high-performance Go mutating admission webhook with declarative Kyverno validating policies to enforce the Kubernetes Restricted Pod Security Standard, prevent supply chain poisoning, and eliminate misconfiguration risks.
+A reference implementation demonstrating **defense-in-depth admission control** on Kubernetes. This repository pairs a custom Go mutating admission webhook with declarative Kyverno validating policies to enforce the Kubernetes Restricted Pod Security Standard, prevent supply chain poisoning, and eliminate misconfiguration risks.
 
 ---
 
