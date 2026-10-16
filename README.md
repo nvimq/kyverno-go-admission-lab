@@ -127,6 +127,7 @@ make clean
 ├── .editorconfig                  # Editor indentation and whitespace conventions
 ├── .github/workflows/ci.yml       # GitHub Actions CI workflow (lint, test, demo)
 ├── .gitignore                     # Git ignore rules for build, cluster, and TLS artifacts
+├── .gitleaks.toml                 # Allowlists gitignored runtime artifacts (certs/, .kubeconfig) created by make demo
 ├── .tool-versions                 # Pinned CLI tool versions for local environment
 ├── .yamllint                      # Yamllint configuration with relaxed line lengths
 ├── Dockerfile                     # Distroless container image definition for the Go webhook
@@ -173,7 +174,7 @@ make clean
 | `make demo` | Success (9 of 9 e2e admission test cases passed) | 2026-10-17 |
 | `make test` | Success (Go unit tests with race detector passed, 21 Kyverno CLI tests passed) | 2026-10-17 |
 | `make lint` | Success (go vet, golangci-lint, shellcheck, yamllint, hadolint, actionlint clean) | 2026-10-17 |
-| `gitleaks detect --source . --no-git --no-banner` (tree) | Success (0 leaks found in clean working tree) | 2026-10-17 |
+| `gitleaks detect --source . --no-git --no-banner` (tree) | Success (0 leaks found; runtime certs/ and .kubeconfig allowlisted in .gitleaks.toml, they are throwaway and gitignored) | 2026-10-17 |
 | `gitleaks detect --source . --no-banner` (history) | Success (0 leaks found across git history) | 2026-10-17 |
 | `actionlint .github/workflows/ci.yml` (workflow lint) | Success (0 warnings, schema and syntax valid) | 2026-10-17 |
 
