@@ -1,0 +1,27 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: test-disallow-latest-tag
+policies:
+  - ../../../policies/disallow-latest-tag.yaml
+resources:
+  - resource.yaml
+results:
+  - policy: disallow-latest-tag
+    rule: require-image-tag
+    resources:
+      - pod-with-tag
+    kind: Pod
+    result: pass
+  - policy: disallow-latest-tag
+    rule: require-image-tag
+    resources:
+      - pod-with-latest
+    kind: Pod
+    result: fail
+  - policy: disallow-latest-tag
+    rule: require-image-tag
+    resources:
+      - pod-without-tag
+    kind: Pod
+    result: fail

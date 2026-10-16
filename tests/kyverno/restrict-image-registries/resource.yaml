@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-registry-dockerhub
+spec:
+  containers:
+  - name: app
+    image: docker.io/library/busybox:1.36.1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-registry-k8s
+spec:
+  containers:
+  - name: app
+    image: registry.k8s.io/pause:3.9
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-registry-ghcr
+spec:
+  containers:
+  - name: app
+    image: ghcr.io/org/app:v1.0.0
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-untrusted-registry
+spec:
+  containers:
+  - name: app
+    image: untrusted.example.com/malicious/app:1.0
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-evil-repo
+spec:
+  containers:
+  - name: app
+    image: evil-repo.io/backdoor:1.0
