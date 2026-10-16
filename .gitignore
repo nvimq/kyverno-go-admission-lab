@@ -1,0 +1,37 @@
+# Binaries and build artifacts
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go cache
+.cache/
+
+# TLS certificates, keys, CSRs generated at runtime
+*.pem
+*.key
+*.crt
+*.csr
+certs/
+tls/
+
+# Kubernetes / Cloud config
+kubeconfig*
+*.kubeconfig
+*.tfstate*
+*.tfvars
+.env
+.env.*
+!.env.example
+
+# OS / Editor artifacts
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
