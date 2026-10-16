@@ -16,8 +16,8 @@ bin/
 *.key
 *.crt
 *.csr
-certs/
-tls/
+/certs/
+/tls/
 
 # Kubernetes / Cloud config
 kubeconfig*
