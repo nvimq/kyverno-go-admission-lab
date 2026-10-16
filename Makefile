@@ -61,7 +61,7 @@ install-kyverno: cluster ## Install pinned Kyverno Helm chart
 		--version $(KYVERNO_CHART_VERSION) \
 		-f deploy/kyverno/values.yaml
 	@echo "==> Waiting for Kyverno admission controller deployment..."
-	kubectl rollout status -n kyverno deployment/kyverno-admission-controller --timeout=120s
+	kubectl rollout status -n kyverno deployment/kyverno-admission-controller --timeout=300s
 
 apply-policies: cluster ## Apply Kyverno cluster policies
 	@echo "==> Applying Kyverno ClusterPolicies..."

@@ -30,6 +30,6 @@ export CA_BUNDLE
 sed "s|\${CA_BUNDLE}|${CA_BUNDLE}|g" "${REPO_ROOT}/deploy/webhook/40-webhook-configuration.yaml.tpl" | kubectl apply -f -
 
 echo "==> Waiting for webhook deployment to become ready..."
-kubectl rollout status deployment/kyverno-lab-webhook -n kyverno-lab --timeout=90s
+kubectl rollout status deployment/kyverno-lab-webhook -n kyverno-lab --timeout=180s
 
 echo "==> Mutating admission webhook successfully deployed!"
