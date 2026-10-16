@@ -73,7 +73,7 @@ Kubernetes executes admission controllers in two strictly sequential phases:
 4. Kyverno validates remaining organizational constraints:
    - Does the container specify explicit CPU and memory resource limits?
    - Is the image tag explicit, immutable, and not `:latest`?
-   - Does the container image originate from an approved enterprise registry?
+   - Does the container image originate from an approved registry?
    - Does the container explicitly run as root?
 5. If any validation rule fails, Kyverno rejects the admission request with an informative error message.
 
