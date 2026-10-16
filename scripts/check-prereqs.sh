@@ -15,7 +15,7 @@ check_tool() {
   fi
 
   local version
-  version=$(eval "${ver_cmd}" 2>&1 | head -n 1)
+  version=$(eval "${ver_cmd}" 2>&1)
   printf "  %-15s [OK] (%s)\n" "${tool}" "${version}"
 }
 
@@ -34,16 +34,16 @@ if command -v docker >/dev/null 2>&1; then
 fi
 
 check_tool "kind" "brew install kind" "kind version | awk '{print \$2}'"
-check_tool "kubectl" "brew install kubectl" "kubectl version --client 2>/dev/null | head -n 1 | awk '{print \$3}'"
+check_tool "kubectl" "brew install kubectl" "kubectl version --client 2>/dev/null | awk '/Client Version:/ {print \$3}'"
 check_tool "helm" "brew install helm" "helm version --short"
-check_tool "kyverno" "brew install kyverno" "kyverno version 2>&1 | head -n 1 | awk '{print \$2}'"
-check_tool "jq" "brew install jq" "jq --version 2>&1 | head -n 1"
+check_tool "kyverno" "brew install kyverno" "kyverno version 2>&1 | awk '/Version:/ {print \$2}'"
+check_tool "jq" "brew install jq" "jq --version 2>&1 | awk '{print \$1}'"
 check_tool "openssl" "brew install openssl" "openssl version 2>&1 | awk '{print \$2}'"
 check_tool "shellcheck" "brew install shellcheck" "shellcheck --version | awk '/version:/ {print \$2}'"
-check_tool "actionlint" "brew install actionlint" "actionlint -version 2>&1 | head -n 1 | awk '{print \$1}'"
+check_tool "actionlint" "brew install actionlint" "actionlint -version 2>&1 | awk 'NR==1 {print \$1}'"
 check_tool "hadolint" "brew install hadolint" "hadolint --version | awk '{print \$NF}'"
 check_tool "yamllint" "brew install yamllint" "yamllint --version | awk '{print \$NF}'"
-check_tool "golangci-lint" "brew install golangci-lint" "golangci-lint version 2>/dev/null | head -n 1 | awk '{print \$4}'"
+check_tool "golangci-lint" "brew install golangci-lint" "golangci-lint version 2>/dev/null | awk 'NR==1 {print \$4}'"
 
 if [ "${missing}" -ne 0 ]; then
   echo ""
