@@ -71,7 +71,7 @@ func TestGenerateWebhookCertificates(t *testing.T) {
 	if err != nil {
 		t.Fatalf("MkdirTemp failed: %v", err)
 	}
-	defer os.RemoveAll(tmpDir)
+	t.Cleanup(func() { _ = os.RemoveAll(tmpDir) })
 
 	if err := bundle.SaveToDir(tmpDir); err != nil {
 		t.Fatalf("SaveToDir failed: %v", err)

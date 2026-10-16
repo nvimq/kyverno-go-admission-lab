@@ -68,7 +68,7 @@ func TestHandler_HandleMutate(t *testing.T) {
 		if err != nil {
 			t.Fatalf("HTTP POST /mutate failed: %v", err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 
 		if resp.StatusCode != http.StatusOK {
 			t.Fatalf("expected 200 OK, got: %d", resp.StatusCode)
@@ -117,7 +117,7 @@ func TestHandler_HandleMutate(t *testing.T) {
 		if err != nil {
 			t.Fatalf("HTTP POST /mutate failed: %v", err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 
 		if resp.StatusCode != http.StatusOK {
 			t.Fatalf("expected 200 OK, got: %d", resp.StatusCode)
@@ -158,7 +158,7 @@ func TestHandler_HandleMutate(t *testing.T) {
 		if err != nil {
 			t.Fatalf("HTTP POST /mutate failed: %v", err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 
 		var reviewResp admissionv1.AdmissionReview
 		if err := json.NewDecoder(resp.Body).Decode(&reviewResp); err != nil {
@@ -194,7 +194,7 @@ func TestHandler_HandleMutate(t *testing.T) {
 		if err != nil {
 			t.Fatalf("HTTP POST failed: %v", err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 
 		var reviewResp admissionv1.AdmissionReview
 		_ = json.NewDecoder(resp.Body).Decode(&reviewResp)
@@ -211,7 +211,7 @@ func TestHandler_HandleMutate(t *testing.T) {
 		if err != nil {
 			t.Fatalf("GET /mutate failed: %v", err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		if resp.StatusCode != http.StatusMethodNotAllowed {
 			t.Errorf("expected 405 MethodNotAllowed, got: %d", resp.StatusCode)
 		}
@@ -222,7 +222,7 @@ func TestHandler_HandleMutate(t *testing.T) {
 		if err != nil {
 			t.Fatalf("POST /mutate failed: %v", err)
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		if resp.StatusCode != http.StatusBadRequest {
 			t.Errorf("expected 400 BadRequest, got: %d", resp.StatusCode)
 		}
@@ -234,7 +234,7 @@ func TestHandler_HandleMutate(t *testing.T) {
 			if err != nil {
 				t.Fatalf("GET %s failed: %v", path, err)
 			}
-			defer resp.Body.Close()
+			defer func() { _ = resp.Body.Close() }()
 			if resp.StatusCode != http.StatusOK {
 				t.Errorf("expected 200 for %s, got: %d", path, resp.StatusCode)
 			}

@@ -1,0 +1,14 @@
+# Configuration for yamllint
+# Relax line-length for policy manifests and allow standard Kubernetes list indentation
+---
+extends: default
+
+rules:
+  line-length:
+    max: 200
+  document-start: disable
+  truthy:
+    allowed-values: ["true", "false", "on"]
+  indentation:
+    spaces: 2
+    indent-sequences: whatever

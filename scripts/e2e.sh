@@ -48,7 +48,6 @@ echo ""
 # -------------------------------------------------------------
 # Test 1: Compliant Pod
 # -------------------------------------------------------------
-TEST_NAME="01-compliant-pod"
 OUT=$(kubectl apply -n "${DEMO_NS}" -f "${REPO_ROOT}/examples/01-compliant-pod.yaml" 2>&1 || true)
 if echo "${OUT}" | grep -q "created"; then
   record_result "01" "Compliant Pod" "Allow" "PASS" "Pod created successfully"
@@ -59,7 +58,6 @@ fi
 # -------------------------------------------------------------
 # Test 2: Auto-Mutated Pod (No securityContext specified)
 # -------------------------------------------------------------
-TEST_NAME="02-auto-mutated-pod"
 OUT=$(kubectl apply -n "${DEMO_NS}" -f "${REPO_ROOT}/examples/02-pod-auto-mutated.yaml" 2>&1 || true)
 if echo "${OUT}" | grep -q "created"; then
   # Verify mutated values are present in live cluster
