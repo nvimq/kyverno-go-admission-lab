@@ -1,0 +1,40 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-resource-limits
+  annotations:
+    policies.kyverno.io/title: Require Resource Limits
+    policies.kyverno.io/category: Best Practices
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/description: >-
+      Containers must specify CPU and memory limits to prevent resource starvation
+      and maintain cluster stability.
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+  - name: check-cpu-memory-limits
+    match:
+      any:
+      - resources:
+          kinds:
+          - Pod
+    validate:
+      message: "CPU and memory resource limits are required for all containers."
+      pattern:
+        spec:
+          =(initContainers):
+          - resources:
+              limits:
+                memory: "?*"
+                cpu: "?*"
+          =(ephemeralContainers):
+          - resources:
+              limits:
+                memory: "?*"
+                cpu: "?*"
+          containers:
+          - resources:
+              limits:
+                memory: "?*"
+                cpu: "?*"
