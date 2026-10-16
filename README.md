@@ -1,6 +1,6 @@
 # Kubernetes Multi-Layer Admission Control Lab (Kyverno + Go Mutating Webhook)
 
-> Reference implementation, not client code. Built with an AI assistant, reviewed by the author.
+> Reference implementation, not client code.
 
 This repository demonstrates defense-in-depth Kubernetes admission control by pairing a custom Go mutating webhook that injects hardened security defaults with declarative Kyverno validating policies that enforce container security standards and registry restrictions.
 
@@ -194,4 +194,4 @@ make clean
 
 MIT
 
-Reference implementation, not client code. Built with an AI assistant, reviewed by the author.
+Reference implementation, not client code.
