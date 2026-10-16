@@ -180,7 +180,7 @@ make clean
 ### Not verified
 
 - GitHub Actions workflows have not run on GitHub (validated only locally with actionlint and yamllint).
-- Multi-replica webhook high availability under sustained API server load (>2,000 requests/sec).
+- Multi-replica webhook high availability under sustained API server load.
 - Automated certificate renewal during zero-downtime rolling updates.
 
 ## Limitations
