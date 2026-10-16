@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: auto-mutated-workload
+spec:
+  containers:
+  - name: app
+    image: docker.io/library/busybox:1.36.1
+    command: ["sh", "-c", "echo Auto-mutated workload running && sleep 3600"]
+    resources:
+      limits:
+        cpu: 100m
+        memory: 64Mi
+      requests:
+        cpu: 50m
+        memory: 32Mi
