@@ -1,3 +1,5 @@
+.DEFAULT_GOAL := help
+
 CLUSTER_NAME ?= kyverno-lab
 IMAGE_NAME ?= docker.io/library/kyverno-lab-webhook:v0.1.0
 KYVERNO_CHART_VERSION ?= 3.9.1
@@ -13,13 +15,29 @@ else
 	GOARCH ?= amd64
 endif
 
-.PHONY: help test test-unit test-kyverno build docker-build cluster install-kyverno apply-policies deploy-webhook demo clean
+.PHONY: help prereqs test test-unit test-kyverno lint build docker-build cluster install-kyverno apply-policies deploy-webhook demo clean
 
 help: ## Show available Makefile targets
-	@echo "Available targets:"
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
+	@awk -F ':.*## ' '/^[a-zA-Z0-9_-]+:.*## / { printf "%s - %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-test: test-unit test-kyverno ## Run all offline tests (unit tests + Kyverno CLI tests, no cluster needed)
+prereqs: ## Check all required tools and runtime dependencies
+	@./scripts/check-prereqs.sh
+
+lint: ## Run Go linters, shellcheck, yamllint, hadolint, and actionlint
+	@echo "==> Running go vet..."
+	go vet ./...
+	@echo "==> Running golangci-lint..."
+	golangci-lint run ./...
+	@echo "==> Running shellcheck..."
+	shellcheck scripts/*.sh
+	@echo "==> Running yamllint..."
+	yamllint .
+	@echo "==> Running hadolint..."
+	hadolint Dockerfile
+	@echo "==> Running actionlint..."
+	actionlint
+
+test: prereqs test-unit test-kyverno ## Run all offline tests (unit tests + Kyverno CLI tests, no cluster needed)
 
 test-unit: ## Run Go unit and race tests
 	@echo "==> Running Go unit tests and race detection..."
@@ -75,7 +93,7 @@ deploy-webhook: docker-build cluster ## Load image into kind and deploy mutating
 	@echo "==> Deploying webhook manifests and configuring TLS..."
 	./scripts/deploy-webhook.sh
 
-demo: cluster install-kyverno apply-policies deploy-webhook ## Full end-to-end setup and e2e test execution
+demo: prereqs cluster install-kyverno apply-policies deploy-webhook ## Full end-to-end setup and e2e test execution
 	@echo ""
 	@echo "=========================================================="
 	@echo "   Running End-to-End Admission Control Test Suite       "
