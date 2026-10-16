@@ -83,10 +83,21 @@ install-kyverno: cluster ## Install pinned Kyverno Helm chart
 
 apply-policies: cluster ## Apply Kyverno cluster policies
 	@echo "==> Applying Kyverno ClusterPolicies..."
-	kubectl apply -f policies/
+	@applied=0; \
+	for i in $$(seq 1 10); do \
+		if kubectl apply -f policies/; then \
+			applied=1; \
+			break; \
+		fi; \
+		echo "Waiting for Kyverno webhook to accept policy mutations (attempt $$i/10)..."; \
+		sleep 3; \
+	done; \
+	if [ "$$applied" -eq 0 ]; then \
+		echo "Failed to apply Kyverno policies after 10 attempts"; \
+		exit 1; \
+	fi
 	@echo "==> Kyverno ClusterPolicies applied:"
 	kubectl get clusterpolicy
-
 deploy-webhook: docker-build cluster ## Load image into kind and deploy mutating admission webhook
 	@echo "==> Loading $(IMAGE_NAME) into kind cluster '$(CLUSTER_NAME)'..."
 	kind load docker-image $(IMAGE_NAME) --name $(CLUSTER_NAME)
