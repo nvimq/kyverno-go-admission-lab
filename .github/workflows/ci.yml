@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-unit-test:
+    name: Unit Tests & Policy Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          check-latest: true
+
+      - name: Run Go unit tests and race detection
+        run: |
+          go test -race -v ./...
+          go vet ./...
+
+      - name: Install Kyverno CLI
+        run: |
+          KYVERNO_VERSION="v1.19.1"
+          curl -LO "https://github.com/kyverno/kyverno/releases/download/${KYVERNO_VERSION}/kyverno-cli_${KYVERNO_VERSION}_linux_x86_64.tar.gz"
+          tar -xvf "kyverno-cli_${KYVERNO_VERSION}_linux_x86_64.tar.gz"
+          sudo cp kyverno /usr/local/bin/kyverno
+          kyverno version
+
+      - name: Run Kyverno offline policy tests
+        run: |
+          kyverno test tests/kyverno
+
+  e2e-cluster-test:
+    name: Kind Cluster End-to-End Test
+    runs-on: ubuntu-latest
+    needs: lint-and-unit-test
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          check-latest: true
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: 'v3.16.2'
+
+      - name: Run End-to-End Demo on Kind
+        run: |
+          make demo
+
+      - name: Clean up cluster
+        if: always()
+        run: |
+          make clean
