@@ -15,15 +15,18 @@ else
 	GOARCH ?= amd64
 endif
 
-.PHONY: help prereqs test test-unit test-kyverno lint build docker-build cluster install-kyverno apply-policies deploy-webhook demo clean
+.PHONY: help prereqs prereqs-lint prereqs-test prereqs-demo test test-unit test-kyverno lint build docker-build cluster install-kyverno apply-policies deploy-webhook demo clean
 
 help: ## Show available Makefile targets
 	@awk -F ':.*## ' '/^[a-zA-Z0-9_-]+:.*## / { printf "%s - %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-prereqs: ## Check all required tools and runtime dependencies
-	@./scripts/check-prereqs.sh
+prereqs: ## Check every tool used by lint, test and demo
+	@./scripts/check-prereqs.sh all
 
-lint: ## Run Go linters, shellcheck, yamllint, hadolint, and actionlint
+prereqs-lint prereqs-test prereqs-demo: prereqs-%:
+	@./scripts/check-prereqs.sh $*
+
+lint: prereqs-lint ## Run Go linters, shellcheck, yamllint, hadolint, and actionlint
 	@echo "==> Running go vet..."
 	go vet ./...
 	@echo "==> Running golangci-lint..."
@@ -37,7 +40,7 @@ lint: ## Run Go linters, shellcheck, yamllint, hadolint, and actionlint
 	@echo "==> Running actionlint..."
 	actionlint
 
-test: prereqs test-unit test-kyverno ## Run all offline tests (unit tests + Kyverno CLI tests, no cluster needed)
+test: prereqs-test test-unit test-kyverno ## Run all offline tests (unit tests + Kyverno CLI tests, no cluster needed)
 
 test-unit: ## Run Go unit and race tests
 	@echo "==> Running Go unit tests and race detection..."
@@ -104,7 +107,7 @@ deploy-webhook: docker-build cluster ## Load image into kind and deploy mutating
 	@echo "==> Deploying webhook manifests and configuring TLS..."
 	./scripts/deploy-webhook.sh
 
-demo: prereqs cluster install-kyverno apply-policies deploy-webhook ## Full end-to-end setup and e2e test execution
+demo: prereqs-demo cluster install-kyverno apply-policies deploy-webhook ## Full end-to-end setup and e2e test execution
 	@echo ""
 	@echo "=========================================================="
 	@echo "   Running End-to-End Admission Control Test Suite       "

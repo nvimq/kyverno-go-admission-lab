@@ -62,7 +62,13 @@ Validate all required tools and daemon dependencies:
 ```bash
 make prereqs
 ```
-Or run `scripts/check-prereqs.sh` directly. The script checks for Go, Docker (CLI and daemon), kind, kubectl, Helm, Kyverno CLI, jq, openssl, and linters (shellcheck, actionlint, hadolint, yamllint, golangci-lint).
+Each target checks only what it uses (`scripts/check-prereqs.sh lint|test|demo`); `make prereqs` checks all of them:
+
+- `make lint`: `go`, `golangci-lint` (v2), `shellcheck`, `yamllint`, `hadolint`, `actionlint`
+- `make test`: `go`, `kyverno` CLI
+- `make demo`: `go`, `docker` (CLI and daemon), `kind`, `kubectl`, `helm`, `jq`
+
+`kind`, `kubectl`, `helm` and `docker` are not needed for lint or test.
 
 ### Run the End-to-End Demo
 
@@ -129,6 +135,7 @@ make clean
 ├── .github/workflows/ci.yml       # CI: lint and test on push and pull request; kind demo only on manual dispatch
 ├── .gitignore                     # Git ignore rules for build, cluster, and TLS artifacts
 ├── .gitleaks.toml                 # Allowlists gitignored runtime artifacts (certs/, .kubeconfig) created by make demo
+├── .golangci.yml                  # golangci-lint v2 config (CI and local version pinned to 2.13.2)
 ├── .tool-versions                 # Pinned CLI tool versions for local environment
 ├── .yamllint                      # Yamllint configuration with relaxed line lengths
 ├── Dockerfile                     # Distroless container image definition for the Go webhook
@@ -178,6 +185,7 @@ make clean
 | `gitleaks detect --source . --no-git --no-banner` (tree) | Success (0 leaks found; runtime certs/ and .kubeconfig allowlisted in .gitleaks.toml, they are throwaway and gitignored) | 2026-10-17 |
 | `gitleaks detect --source . --no-banner` (history) | Success (0 leaks found across git history) | 2026-10-17 |
 | `actionlint .github/workflows/ci.yml` (workflow lint) | Success (0 warnings, schema and syntax valid) | 2026-10-17 |
+| `scripts/check-prereqs.sh test` with PATH limited to `go` and `kyverno` (no kind, helm, kubectl, docker) | Passed; the `demo` profile with the same PATH failed and listed docker, kind, kubectl and helm as missing | 2026-10-17 |
 
 ### Not verified
 
