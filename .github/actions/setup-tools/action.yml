@@ -1,5 +1,11 @@
 name: Set up tools
-description: Install Go, the Kyverno CLI and the linters used by make lint and make test
+description: Install the tools needed by make lint and make test, or by make demo
+
+inputs:
+  profile:
+    description: "lint-test installs Go, the Kyverno CLI and linters. demo installs Go, kind, kubectl and Helm."
+    required: false
+    default: lint-test
 
 runs:
   using: composite
@@ -7,10 +13,10 @@ runs:
     - name: Set up Go
       uses: actions/setup-go@v5
       with:
-        go-version: '1.24'
-        check-latest: true
+        go-version: '1.27.1'
 
     - name: Install Kyverno CLI
+      if: inputs.profile == 'lint-test'
       shell: bash
       run: |
         KYVERNO_VERSION="v1.19.1"
@@ -20,11 +26,33 @@ runs:
         kyverno version
 
     - name: Install linters
+      if: inputs.profile == 'lint-test'
       shell: bash
       run: |
         pip install yamllint
         sudo curl -sSL -o /usr/local/bin/hadolint https://github.com/hadolint/hadolint/releases/download/v2.12.0/hadolint-Linux-x86_64
         sudo chmod +x /usr/local/bin/hadolint
-        curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b "$(go env GOPATH)/bin" v1.64.6
+        curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b "$(go env GOPATH)/bin" v2.13.2
+        echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
         curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash | bash
         sudo mv actionlint /usr/local/bin/actionlint
+
+    - name: Install kind
+      if: inputs.profile == 'demo'
+      shell: bash
+      run: |
+        sudo curl -sSL -o /usr/local/bin/kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64
+        sudo chmod +x /usr/local/bin/kind
+        kind version
+
+    - name: Install kubectl
+      if: inputs.profile == 'demo'
+      uses: azure/setup-kubectl@v4
+      with:
+        version: 'v1.37.0'
+
+    - name: Install Helm
+      if: inputs.profile == 'demo'
+      uses: azure/setup-helm@v4
+      with:
+        version: 'v4.3.0'

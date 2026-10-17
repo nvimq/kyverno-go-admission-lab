@@ -40,11 +40,8 @@ jobs:
 
       - name: Set up tools
         uses: ./.github/actions/setup-tools
-
-      - name: Set up Helm
-        uses: azure/setup-helm@v4
         with:
-          version: 'v3.16.2'
+          profile: demo
 
       - name: Run demo
         run: make demo
